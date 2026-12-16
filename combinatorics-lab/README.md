@@ -15,13 +15,6 @@ It's designed for phones first, and works just as well on a laptop.
 - **History**: 30 moments, from the I Ching and Piṅgala to computer-sized proofs, each with a pointer to where you can try it in the app.
 - **Visitors**: visit counts, a world map, top countries and a 30-day chart.
 
-## Run it on your computer
-
-```bash
-pip install -r requirements.txt
-streamlit run combinatorics_lab.py
-```
-
 ## How it's built
 
 Everything is Python. The styling is CSS written inside `core/style.py`, the charts are Plotly, and each tab runs as an `st.fragment`, so changing a setting only redraws that tab.
@@ -37,34 +30,7 @@ tabs/                  one file per tab
 .streamlit/config.toml theme
 ```
 
-## Visitor counts online (optional)
-
-Streamlit Community Cloud wipes the app's files whenever it restarts, so `visits.json` would keep resetting. To keep the counts forever, use a free Supabase database:
-
-1. Make a free account at supabase.com and create a project.
-2. Open **SQL Editor**, paste this and click **Run**:
-
-```sql
-create table visits (
-  id bigint generated always as identity primary key,
-  day date not null,
-  iso3 text,
-  country text
-);
-alter table visits enable row level security;
-create policy "anyone can add a visit" on visits for insert to anon with check (true);
-create policy "anyone can read visits" on visits for select to anon using (true);
-```
-
-3. In **Project Settings → API**, copy the **Project URL** and the **publishable** (or `anon`) key.
-4. On Streamlit Cloud, open your app's **Settings → Secrets** and paste:
-
-```toml
-[supabase]
-url = "https://YOUR-PROJECT.supabase.co"
-key = "YOUR-PUBLISHABLE-KEY"
-```
-
-Never put these keys in the code or upload `.streamlit/secrets.toml` to GitHub. The `.gitignore` file already stops that.
-
+## Visitor counts online 
 Only the visitor's country is saved, never their IP address.
+
+Initiative by Aayush Mishra.
