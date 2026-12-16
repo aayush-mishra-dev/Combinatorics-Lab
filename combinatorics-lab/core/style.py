@@ -287,8 +287,9 @@ def banner():
     box.markdown(
         f"""<div class="hero">
   <div class="hero-word" role="img" aria-label="Combinatorics Lab"><div class="hero-tiles">{_tiles_html(S.hero_order, S.hero_prev, S.hero_intro)}</div><span class="hero-lab">Lab</span></div>
-  <p class="hero-lede">Initiative by Aayush Mishra
-  Count anything and see why the answer is right: permutations, combinations, Pascal's triangle
+  <span class="hero-lab">Lab</span></div>
+  <p class="hero-lede">Initiative by Aayush Mishra Count anything and see why the answer is right: permutations, combinations, Pascal's triangle
+  <p class="hero-lede">Count anything and see why the answer is right: permutations, combinations, Pascal's triangle
   and the binomial theorem, worked out one step at a time.</p>
 </div>""", unsafe_allow_html=True)
     S.hero_intro = False
