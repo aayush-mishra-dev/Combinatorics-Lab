@@ -169,7 +169,8 @@ code { background: var(--cobalt-soft) !important; color: var(--ink) !important; 
 .st-key-hero .hero { padding: 0; margin: 0; }
 .st-key-hero .hero::before { display: none; }
 .st-key-hero .hero-lab { color: #fff; }
-.st-key-hero .hero-lede { color: #C9D4EA; margin-top: 20px !important; }
+.st-key-hero .hero-lede { color: #C9D4EA; margin-top: 8px !important; }
+.st-key-hero .hero-by { color: #E8A317; font-weight: 700; font-size: 1rem; margin: 14px 0 0 !important; }
 .st-key-hero .hero-rank { color: #C9D4EA; }
 .st-key-hero .hero-rank b { color: #fff; }
 .st-key-hero .hero-fact { color: #93A3C2; margin-bottom: 0; }
@@ -287,11 +288,10 @@ def banner():
     box.markdown(
         f"""<div class="hero">
   <div class="hero-word" role="img" aria-label="Combinatorics Lab"><div class="hero-tiles">{_tiles_html(S.hero_order, S.hero_prev, S.hero_intro)}</div><span class="hero-lab">Lab</span></div>
-<span class="hero-lab">Lab</span></div>
   <p class="hero-by">An initiative by Aayush Mishra</p>
   <p class="hero-lede">Count anything and see why the answer is right: permutations, combinations, Pascal's triangle
-  </div>""", unsafe_allow_html=True)
-    S.hero_intro = False
+  and the binomial theorem, worked out one step at a time.</p>
+</div>""", unsafe_allow_html=True)    S.hero_intro = False
     row = box.container(horizontal=True, gap="small")
     if row.button("Shuffle the letters", key="hero_shuffle", type="primary"):
         new = S.hero_order[:]
