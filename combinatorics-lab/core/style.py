@@ -291,7 +291,8 @@ def banner():
   <p class="hero-by">An initiative by Aayush Mishra</p>
   <p class="hero-lede">Count anything and see why the answer is right: permutations, combinations, Pascal's triangle
   and the binomial theorem, worked out one step at a time.</p>
-</div>""", unsafe_allow_html=True)    S.hero_intro = False
+</div>""", unsafe_allow_html=True)
+    S.hero_intro = False
     row = box.container(horizontal=True, gap="small")
     if row.button("Shuffle the letters", key="hero_shuffle", type="primary"):
         new = S.hero_order[:]
